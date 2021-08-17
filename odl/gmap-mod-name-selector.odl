@@ -1,0 +1,39 @@
+
+%config {
+
+    name = "gmap-mod-name-selector";
+
+    import-dirs = [
+        ".",
+        "${prefix}${plugin-dir}/${name}",
+        "${prefix}${plugin-dir}/modules",
+        "${prefix}/usr/local/lib/amx/${name}",
+        "${prefix}/usr/local/lib/amx/modules",
+        "${prefix}${plugin-dir}/gmap-server/modules"
+    ];
+    
+    sahtrace = {
+        type = "syslog",
+        level = 200
+    };
+
+    trace-zones = { name_select = 200};
+}
+
+import "${name}.so" as "${name}";
+#include "mod_sahtrace.odl";
+
+%populate {
+    on event "dm:instance-added" call name_instance_added_or_removed
+        filter 'path matches "^Devices\.Device\.[0-9]+\.Names\.$"';
+    on event "dm:instance-removed" call name_instance_added_or_removed
+        filter 'path matches "^Devices\.Device\.[0-9]+\.Names\.$"';
+    on event "dm:object-changed" call device_object_changed
+    	filter 'path matches "^Devices\.Device\.[0-9]+\.$" &&
+    		contains("parameters.Tags")';
+
+}
+
+%define {
+    entry-point "${name}".gmap_mod_name_selector_main;
+}
