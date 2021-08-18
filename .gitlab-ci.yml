@@ -1,5 +1,5 @@
 variables:
-  BUILD_DEPS: libamxc libamxd libamxp libamxb libamxo sah-lib-sahtrace-dev
+  BUILD_DEPS: libamxc libamxp libamxd libamxb libamxo sah-lib-sahtrace-dev libgmap-client
   BUILD_TARGET: gmap-mod-name-selector
   PC_DOC_GEN: "off"
 
