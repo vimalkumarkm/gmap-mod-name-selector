@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.1.2 - 2021-09-14(09:11:51 +0000)
+
+### Fixes
+
+- [amxc] add ifdef around when_null_x, when_str_empty_x
+
 ## Release v0.1.1 - 2021-08-18(13:55:38 +0000)
 
 ### Fixes
