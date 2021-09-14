@@ -84,8 +84,13 @@
 
 #define ME "name_select"
 
+#ifndef when_str_empty_status
 #define when_str_empty_status(x, l, c) if(x == NULL || x[0] == '\0') { c; goto l; }
+#endif
+
+#ifndef when_null_status
 #define when_null_status(x, l, c) if(x == NULL) { c; goto l; }
+#endif
 
 /**********************************************************
 * Type definitions
