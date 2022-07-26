@@ -27,12 +27,15 @@ clean:
 	$(MAKE) -C test clean
 
 install: all
-	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/$(COMPONENT).so $(DEST)/usr/lib/amx/gmap-server/modules/$(COMPONENT).so
-	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT).odl $(DEST)/etc/amx/gmap-server/modules/$(COMPONENT).odl
+	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/$(COMPONENT).so $(DEST)/usr/lib/amx/gmap-client/modules/$(COMPONENT).so
+	$(INSTALL) -d -m 0755 $(DEST)$(BINDIR)
+	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT).odl $(DEST)/etc/amx/gmap-client/modules/$(COMPONENT).odl
+	ln -sfr $(DEST)$(BINDIR)/amxrt $(DEST)$(BINDIR)/$(COMPONENT)
 
 package: all
-	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/$(COMPONENT).so $(PKGDIR)/usr/lib/amx/gmap-server/modules/$(COMPONENT).so
-	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT).odl $(PKGDIR)/etc/amx/gmap-server/modules/$(COMPONENT).odl
+	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/$(COMPONENT).so $(PKGDIR)/usr/lib/amx/gmap-client/modules/$(COMPONENT).so
+	$(INSTALL) -d -m 0755 $(PKGDIR)$(BINDIR)
+	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT).odl $(PKGDIR)/etc/amx/gmap-client/modules/$(COMPONENT).odl
 	cd $(PKGDIR) && $(TAR) -czvf ../$(COMPONENT)-$(VERSION).tar.gz .
 	cp $(PKGDIR)../$(COMPONENT)-$(VERSION).tar.gz .
 	make -C packages
