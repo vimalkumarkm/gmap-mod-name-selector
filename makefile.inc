@@ -1,5 +1,5 @@
 # check pre-requisites
-EXECUTABLES = install strip ln tar $(CC) $(AR) mkdir git echo cat
+EXECUTABLES = install strip ln tar $(firstword $(CC)) $(firstword $(AR)) mkdir git echo cat
 K := $(foreach exec,$(EXECUTABLES),\
         $(if $(shell which $(exec)),some string,$(error "No $(exec) in PATH")))
 
@@ -29,6 +29,9 @@ CC_NAME = $(word $(words $(CC_PARTS)),$(CC_PARTS))
 
 # Target
 COMPONENT = gmap-mod-name-selector
+ifeq ($(CONFIG_GATEWAY)$(CONFIG_ACCESSPOINT),)
+CONFIG_GATEWAY=y
+endif
 
 # install directories
 PREFIX ?= /usr/
@@ -39,3 +42,4 @@ INITDIR ?= /etc/init.d
 ACLDIR ?= /etc/acl
 DOCDIR ?= $(PREFIX)share/doc/gmap-mod-name-selector
 PROCMONDIR ?= $(PREFIX)lib/processmonitor/scripts
+
