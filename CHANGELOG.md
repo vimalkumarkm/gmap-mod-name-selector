@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.1.0 - 2025-06-04(06:51:02 +0000)
+
+### Other
+
+- adapt synt to prpl-foundation
+- [AppAmor][gmap-mod-*] AppAmor profile should be created for all gmap modules
+
 ## Release v1.0.2 - 2024-04-10(10:07:21 +0000)
 
 ### Changes
