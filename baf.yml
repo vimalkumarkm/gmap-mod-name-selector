@@ -1,0 +1,72 @@
+name: gmap-mod-name-selector
+short_description: "Name selection module for gmap"
+long_description: ""
+
+type: application
+category: gmap
+
+urls:
+  opensource: "https://gitlab.com/prpl-foundation/components/gmap/applications/gmap-mod-name-selector"
+
+licenses:
+- name: "BSD-2-Clause-Patent"
+  holder: "SoftAtHome"
+
+configs:
+  CONFIG_SAH_SERVICES_GMAP-MOD-NAME-SELECTOR:
+    super: True
+    default: y
+    type: bool
+    description: "Include gmap name selection"
+    
+makefiles:
+  compile:
+    - directory: "src"
+  clean:
+    - directory: "src"
+    - directory: "test"
+  test:
+    - directory: "test"
+      target: "run"
+    - directory: "test"
+      target: "coverage"    
+    
+artifacts:
+- source: "output/$(MACHINE)/$(COMPONENT).so"
+  destination: "/usr/lib/amx/gmap-client/modules/$(COMPONENT).so"
+  permissions: "0644"
+  version: False
+- source: "$(BINDIR)/amxrt"
+  destination: "$(BINDIR)/$(COMPONENT)"
+  symbolic: "True"
+- source: "odl/$(COMPONENT).odl"
+  destination: "/etc/amx/gmap-client/modules/$(COMPONENT).odl"
+  permissions: "0644"
+
+
+dependencies:
+  compile:
+  - name: "libamxc"
+    min: "*"
+  - name: "libamxp"
+    min: "*"
+  - name: "libamxd"
+    min: "*"
+  - name: "libamxb"
+    min: "*"
+  - name: "libamxo"
+    min: "*"
+  - name: "libsahtrace"
+    min: "*"
+  - name: "libgmap-client"
+    min: "*"
+  runtime:
+  - name: "gmap-server"
+  - name: "libamxc"
+  - name: "libamxp"
+  - name: "libamxd"
+  - name: "libamxb"
+  - name: "libsahtrace"
+  - name: "libamxo"
+  - name: "libgmap-client"
+  
