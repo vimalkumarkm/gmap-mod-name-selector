@@ -12,9 +12,11 @@ MKDIR = $(shell which mkdir)
 GIT = $(shell which git)
 ECHO = $(shell which echo)
 CAT = $(shell which cat)
+PKG_CONFIG = $(shell which pkg-config)
 
 # the current version
-RAW_VERSION ?= $(if $(shell git describe --tags 2> /dev/null),$(shell git describe --tags),$(VERSION_PREFIX)v0.0.0)
+RAW_VERSION ?= $(if $(shell git describe --tags 2> /dev/null),$(shell git describe --tags),v0.0.0)
+VERSION_PREFIX ?= $(shell echo $(RAW_VERSION) | sed 's/[av][0-9]\+.*//')
 VERSION = $(if $(findstring .,$(RAW_VERSION)),$(subst $(VERSION_PREFIX)v,,$(strip $(RAW_VERSION))),$(strip $(RAW_VERSION)))
 VERSION_PARTS = $(if $(findstring .,$(RAW_VERSION)),$(subst ., ,$(VERSION)),0 0 0)
 VMAJOR = $(word 1,$(VERSION_PARTS))
@@ -29,9 +31,6 @@ CC_NAME = $(word $(words $(CC_PARTS)),$(CC_PARTS))
 
 # Target
 COMPONENT = gmap-mod-name-selector
-ifeq ($(CONFIG_GATEWAY)$(CONFIG_ACCESSPOINT),)
-CONFIG_GATEWAY=y
-endif
 
 # install directories
 PREFIX ?= /usr/
